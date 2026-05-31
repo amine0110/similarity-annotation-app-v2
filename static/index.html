@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Similarity Annotation</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div id="setup-overlay" class="overlay hidden">
+    <div class="modal">
+      <h1>Similarity Annotation</h1>
+      <p class="muted">Choose what to compare for this session. IDs and metadata are always shown.</p>
+      <fieldset class="mode-picker">
+        <label><input type="radio" name="display-mode" value="title" checked /> Title</label>
+        <label><input type="radio" name="display-mode" value="text" /> Text</label>
+        <label><input type="radio" name="display-mode" value="summary" /> Summary</label>
+      </fieldset>
+      <label class="field">
+        <span>Annotator name (optional)</span>
+        <input type="text" id="annotator-input" placeholder="your name or id" />
+      </label>
+      <label class="field">
+        <span>Data folder</span>
+        <div class="folder-row">
+          <input type="text" id="folder-input" />
+          <button type="button" id="folder-apply-btn" class="btn secondary">Apply</button>
+        </div>
+      </label>
+      <p id="setup-error" class="error hidden"></p>
+      <button type="button" id="start-btn" class="btn primary">Start annotating</button>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <strong>Similarity Annotation</strong>
+      <span id="mode-badge" class="badge"></span>
+    </div>
+    <div class="topbar-center">
+      <span id="progress-label">0 / 0</span>
+      <span id="task-id-label" class="muted"></span>
+    </div>
+    <div class="topbar-right">
+      <button type="button" id="settings-btn" class="btn ghost" title="Change display mode">Settings</button>
+      <select id="task-select" aria-label="Jump to task"></select>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="sidebar">
+      <h2>Tasks</h2>
+      <ul id="task-list"></ul>
+    </aside>
+
+    <section class="annotation-panel">
+      <div id="empty-state" class="empty hidden">No tasks in the selected folder.</div>
+
+      <div id="annotation-view" class="hidden">
+        <details class="metadata-block" open>
+          <summary>Metadata</summary>
+          <pre id="metadata-display"></pre>
+        </details>
+
+        <div class="compare-grid">
+          <article class="pane reference-pane">
+            <header>
+              <h2>Reference</h2>
+              <code id="reference-id" class="id-tag"></code>
+            </header>
+            <div id="reference-content" class="content-box"></div>
+          </article>
+
+          <article class="pane candidates-pane">
+            <header>
+              <h2>Database candidates</h2>
+            </header>
+            <div id="candidates-list" class="candidates-scroll"></div>
+          </article>
+        </div>
+
+        <footer class="action-bar">
+          <button type="button" id="prev-btn" class="btn secondary">Previous</button>
+          <span id="save-status" class="save-status muted"></span>
+          <button type="button" id="save-btn" class="btn primary">Save</button>
+          <button type="button" id="next-btn" class="btn secondary">Next</button>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
